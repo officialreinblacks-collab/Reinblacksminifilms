@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reinblacks Mimi Films</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #E50914;
+  --bg: #141414;
+  --surface: #181818;
+  --navbar-h: 68px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:#fff;font-family:'Montserrat',sans-serif;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#444;border-radius:2px}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 4%;height:var(--navbar-h);background:linear-gradient(to bottom,rgba(0,0,0,.92) 0%,transparent 100%);transition:background .3s}
+.navbar.scrolled{background:rgba(20,20,20,.97)}
+.navbar-left{display:flex;align-items:center;gap:24px}
+.logo{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;cursor:pointer}
+.logo-letters{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:2px;line-height:1}
+.logo-letters .lr,.logo-letters .lf{color:var(--red)}
+.logo-letters .lm{color:#fff}
+.logo-home{font-size:8px;font-weight:800;letter-spacing:3px;color:#fff;margin-top:1px}
+.genre-nav{display:flex;gap:8px}
+.gbtn{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;padding:5px 13px;border-radius:3px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.5px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.gbtn:hover,.gbtn.active{background:rgba(255,255,255,.18);border-color:#fff}
+.navbar-right{display:flex;align-items:center;gap:18px}
+.search-wrap{display:flex;align-items:center}
+.icon-btn{background:none;border:none;color:#fff;cursor:pointer;padding:6px;display:flex;align-items:center;transition:color .2s}
+.icon-btn:hover{color:#ddd}
+.search-expand{display:flex;align-items:center;overflow:hidden;max-width:0;transition:max-width .35s ease}
+.search-expand.open{max-width:220px}
+.search-input{background:rgba(0,0,0,.75);border:1.5px solid #fff;color:#fff;padding:5px 10px;font-family:'Montserrat',sans-serif;font-size:12px;outline:none;width:200px}
+.search-input::placeholder{color:#999}
+.bell-wrap{position:relative}
+.bell-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;background:var(--red);border-radius:50%;border:2px solid var(--bg)}
+.profile-wrap{position:relative}
+.profile-trigger{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:5px}
+.profile-avatar{width:32px;height:32px;border-radius:4px;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:18px;color:#fff;overflow:hidden}
+.caret{color:#fff;transition:transform .2s}
+.profile-trigger.open .caret{transform:rotate(180deg)}
+.profile-dd{position:absolute;top:calc(100% + 8px);right:0;background:rgba(0,0,0,.93);border:1px solid #333;min-width:190px;display:none;flex-direction:column;z-index:2000;border-radius:2px}
+.profile-dd.open{display:flex}
+.profile-dd a,.profile-dd button{display:block;padding:11px 16px;color:#fff;text-decoration:none;font-size:13px;font-weight:500;background:none;border:none;cursor:pointer;text-align:left;transition:background .15s;width:100%}
+.profile-dd a:hover,.profile-dd button:hover{background:rgba(255,255,255,.1)}
+.profile-dd hr{border:none;border-top:1px solid #2a2a2a}
+.pd-user{padding:12px 16px;border-bottom:1px solid #2a2a2a;pointer-events:none}
+.pd-user .pname{font-weight:700;font-size:14px}
+.pd-user .pemail{font-size:11px;color:#888;margin-top:2px}
+  
+  /* ── HERO ── */
+.hero{position:relative;width:100%;height:100vh;min-height:520px;overflow:hidden;background:#000}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg iframe{width:100%;height:100%;border:none;transform:scale(1.12);transform-origin:center}
+.hero-gradient{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.78) 0%,rgba(0,0,0,.2) 55%,transparent 100%),linear-gradient(to top,rgba(20,20,20,1) 0%,rgba(20,20,20,.4) 18%,transparent 55%);z-index:1}
+.hero-content{position:absolute;left:4%;bottom:24%;z-index:2;max-width:48%}
+.hero-tag{font-size:13px;font-weight:700;letter-spacing:4px;color:rgba(255,255,255,.65);margin-bottom:10px;text-transform:uppercase}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,5.5vw,72px);line-height:1.02;color:#fff;margin-bottom:6px}
+.hero-presents{font-size:15px;font-weight:300;letter-spacing:2px;color:rgba(255,255,255,.75);margin-bottom:26px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-play{display:flex;align-items:center;gap:8px;background:#fff;color:#000;border:none;padding:10px 28px;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800;border-radius:3px;cursor:pointer;transition:background .2s}
+.btn-play:hover{background:rgba(255,255,255,.8)}
+.btn-info{display:flex;align-items:center;gap:8px;background:rgba(109,109,110,.7);color:#fff;border:none;padding:10px 22px;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;border-radius:3px;cursor:pointer;transition:background .2s}
+.btn-info:hover{background:rgba(109,109,110,.4)}
+
+/* ── SECTIONS ── */
+.sections{position:relative;z-index:2;background:var(--bg);padding-bottom:60px}
+.section{padding:18px 0 8px}
+.section-head{display:flex;align-items:center;gap:14px;padding:0 4%;margin-bottom:10px}
+.section-title{font-size:17px;font-weight:800;color:#e5e5e5}
+.explore-link{font-size:11px;font-weight:700;color:#54b3d6;letter-spacing:1px;opacity:0;transition:opacity .2s;cursor:pointer}
+.section:hover .explore-link{opacity:1}
+.slider-wrap{position:relative}
+.slider{display:flex;gap:4px;overflow-x:auto;scroll-behavior:smooth;padding:0 4%;scrollbar-width:none;-ms-overflow-style:none}
+.slider::-webkit-scrollbar{display:none}
+.s-arrow{position:absolute;top:0;bottom:0;width:4%;display:flex;align-items:center;justify-content:center;background:rgba(20,20,20,.55);border:none;color:#fff;cursor:pointer;z-index:10;font-size:28px;opacity:0;transition:opacity .2s}
+.slider-wrap:hover .s-arrow{opacity:1}
+.s-arrow.l{left:0}
+.s-arrow.r{right:0}
+.s-arrow:hover{background:rgba(20,20,20,.85)}
+
+/* ── CARD ── */
+.card{flex:0 0 calc(25% - 3px);min-width:190px;position:relative;cursor:pointer;border-radius:3px;overflow:hidden;transition:transform .25s,z-index 0s;transform-origin:center}
+.card:hover{transform:scale(1.08);z-index:10}
+.card-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#1a1a1a}
+.card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 60%);opacity:0;transition:opacity .2s;display:flex;flex-direction:column;justify-content:flex-end;padding:10px}
+.card:hover .card-overlay{opacity:1}
+.card-actions{display:flex;gap:8px;margin-bottom:5px}
+.card-play{width:30px;height:30px;border-radius:50%;background:#fff;border:none;color:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;flex-shrink:0}
+.card-play:hover{background:rgba(255,255,255,.8)}
+.card-label{font-size:10px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num-badge{position:absolute;left:6px;top:6px;font-family:'Bebas Neue',sans-serif;font-size:52px;color:#fff;text-shadow:2px 2px 10px rgba(0,0,0,.9);line-height:1;z-index:2;-webkit-text-stroke:2px rgba(255,255,255,.25)}
+
+  /* ── VIDEO MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:3000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-bg.open{opacity:1;pointer-events:all}
+.video-modal{width:90vw;max-width:960px;background:#181818;border-radius:6px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.85);position:relative}
+.vp-area{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+#ytPlayerWrap,#ytPlayerWrap iframe{width:100%;height:100%;border:none}
+.controls{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,transparent 55%);opacity:0;transition:opacity .3s}
+.vp-area:hover .controls,.vp-area.paused .controls{opacity:1}
+.prog-wrap{width:100%;height:4px;background:rgba(255,255,255,.3);cursor:pointer;position:relative;margin-bottom:10px}
+.prog-fill{height:100%;background:var(--red);width:0%;pointer-events:none;transition:width .4s linear}
+.prog-wrap:hover{height:5px}
+.ctrl-row{display:flex;align-items:center;gap:14px;padding:0 14px 12px}
+.cb{background:none;border:none;color:#fff;cursor:pointer;padding:4px;display:flex;align-items:center;justify-content:center;transition:transform .15s;line-height:0}
+.cb:hover{transform:scale(1.18)}
+.cb svg{display:block}
+.time-txt{font-size:11px;font-weight:700;color:#fff;letter-spacing:.5px;white-space:nowrap}
+.ctrl-spacer{flex:1}
+.modal-close-btn{position:absolute;top:12px;right:12px;z-index:10;background:rgba(0,0,0,.65);border:none;color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:background .2s}
+.modal-close-btn:hover{background:rgba(255,255,255,.2)}
+.modal-info{padding:18px 22px 22px}
+.modal-vid-title{font-family:'Bebas Neue',sans-serif;font-size:26px;margin-bottom:6px}
+.modal-desc{font-size:12px;color:#bbb;line-height:1.6}
+/* Play Next */
+.play-next{position:absolute;bottom:76px;right:14px;background:rgba(18,18,18,.97);border:2px solid rgba(255,255,255,.8);border-radius:4px;padding:10px 14px;display:none;flex-direction:column;align-items:center;gap:7px;min-width:170px;z-index:5}
+.play-next.show{display:flex}
+.pn-label{font-size:10px;color:#aaa;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.pn-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:2px}
+.pn-btn{background:#fff;color:#000;border:none;padding:6px 14px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:800;border-radius:2px;cursor:pointer;width:100%}
+.pn-count{font-size:10px;color:#aaa}
+/* Volume */
+input[type=range].vol-slider{width:70px;accent-color:var(--red);cursor:pointer}
+
+  /* ── AUTH MODAL ── */
+.auth-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:4000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.auth-bg.open{opacity:1;pointer-events:all}
+.auth-box{background:rgba(0,0,0,.88);border-radius:4px;padding:44px 60px;width:100%;max-width:440px;position:relative;border:1px solid #222}
+.auth-title{font-family:'Bebas Neue',sans-serif;font-size:30px;color:#fff;margin-bottom:26px}
+.auth-field{margin-bottom:14px}
+.auth-field input{width:100%;padding:14px;background:#333;border:none;border-radius:3px;color:#fff;font-family:'Montserrat',sans-serif;font-size:13px;outline:none;transition:background .2s}
+.auth-field input:focus{background:#444;box-shadow:inset 0 0 0 2px var(--red)}
+.auth-field input::placeholder{color:#888}
+.auth-err{color:var(--red);font-size:11px;margin-top:4px;display:none}
+.auth-submit{width:100%;padding:14px;background:var(--red);color:#fff;border:none;border-radius:3px;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800;cursor:pointer;margin-top:20px;transition:background .2s}
+.auth-submit:hover{background:#f6121d}
+.auth-toggle{margin-top:14px;font-size:12px;color:#737373;text-align:center}
+.auth-toggle span{color:#fff;cursor:pointer;text-decoration:underline}
+.auth-close{position:absolute;top:14px;right:14px;background:none;border:none;color:#fff;font-size:18px;cursor:pointer}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(16px);background:rgba(28,28,28,.98);border:1px solid #3a3a3a;border-radius:6px;padding:12px 22px;color:#fff;font-size:13px;font-weight:600;z-index:9000;opacity:0;transition:all .3s;max-width:320px;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── FOOTER ── */
+.footer{background:var(--bg);padding:36px 4% 100px;border-top:1px solid #1e1e1e}
+.footer-sponsor{font-family:'Bebas Neue',sans-serif;font-size:20px;color:#555;letter-spacing:1px;margin-bottom:4px}
+.footer-since{font-size:11px;color:#444;margin-bottom:14px}
+.footer-contact{font-size:12px;color:#666}
+.footer-contact a{color:#888;text-decoration:none}
+.footer-contact a:hover{color:#ccc}
+
+  /* ── MOBILE NAV ── */
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;height:60px;background:rgba(18,18,18,.99);border-top:1px solid #2a2a2a;z-index:2000;align-items:center;justify-content:space-around;padding:0 10%}
+.mn-btn{background:none;border:none;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;font-weight:700;letter-spacing:.5px}
+.mn-btn svg{width:22px;height:22px}
+.mn-btn.active{color:var(--red)}
+.mn-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;line-height:1}
+.mn-logo .lr,.mn-logo .lf{color:var(--red)}
+.mn-logo .lm{color:#fff}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){.card{flex:0 0 calc(33.33% - 3px)}}
+@media(max-width:768px){
+  .mobile-nav{display:flex}
+  .genre-nav{display:none}
+  .hero-content{max-width:85%}
+  .card{flex:0 0 calc(50% - 2px)}
+  .auth-box{padding:36px 22px}
+}
+@media(max-width:480px){
+  .navbar{padding:0 14px}
+  .navbar-left{gap:10px}
+  .card{flex:0 0 calc(50% - 2px)}
+}
+</style>
+</head>
+<body>
+
+  <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-left">
+    <div class="logo" onclick="scrollToTop()">
+      <div class="logo-letters">
+        <span class="lr">R</span><span class="lm">M</span><span class="lf">F</span>
+      </div>
+      <div class="logo-home">HOME</div>
+    </div>
+    <div class="genre-nav">
+      <button class="gbtn" onclick="genreClick(this,'action')">Action Movies</button>
+      <button class="gbtn" onclick="genreClick(this,'thriller')">Thriller</button>
+      <button class="gbtn" onclick="genreClick(this,'horror')">Horror</button>
+      <button class="gbtn" onclick="genreClick(this,'new')">New &amp; Hot</button>
+    </div>
+  </div>
+  <div class="navbar-right">
+    <div class="search-wrap">
+      <div class="search-expand" id="searchExpand">
+        <input class="search-input" id="searchInput" type="text" placeholder="Titles, genres…" oninput="handleSearch(this.value)">
+      </div>
+      <button class="icon-btn" onclick="toggleSearch()">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </div>
+    <div class="bell-wrap">
+      <button class="icon-btn" onclick="requestNotif()">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
+      <div class="bell-dot"></div>
+    </div>
+    <div class="profile-wrap">
+      <button class="profile-trigger" id="profileTrigger" onclick="toggleProfileDD()">
+        <div class="profile-avatar" id="profileAvatar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+        <svg class="caret" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="profile-dd" id="profileDD">
+        <div id="ddContent"></div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <iframe id="heroBg"
+      src="https://www.youtube.com/embed/0FkJsIyF0lQ?autoplay=1&mute=1&loop=1&controls=0&playlist=0FkJsIyF0lQ&modestbranding=1&showinfo=0&rel=0&iv_load_policy=3&disablekb=1"
+      allow="autoplay; fullscreen"
+      allowfullscreen
+      title="Hero background">
+    </iframe>
+  </div>
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Explore &nbsp;|&nbsp; Have Fun &nbsp;|&nbsp; Learn</div>
+    <div class="hero-title">Reinblacks<br>Mimi Films</div>
+    <div class="hero-presents">Presents</div>
+    <div class="hero-btns">
+      <button class="btn-play" onclick="openModal('0FkJsIyF0lQ',0,null)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Play
+      </button>
+      <button class="btn-info" onclick="scrollToSections()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        More Info
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTIONS ═══════════════════ -->
+<div class="sections" id="sections">
+
+  <div class="section">
+    <div class="section-head">
+      <span class="section-title">Boredom Busters</span>
+      <span class="explore-link">Explore All &rsaquo;</span>
+    </div>
+    <div class="slider-wrap">
+      <button class="s-arrow l" onclick="slideL('s0')">&#8249;</button>
+      <div class="slider" id="s0"></div>
+      <button class="s-arrow r" onclick="slideR('s0')">&#8250;</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="section-title">Family TV Favorite</span>
+      <span class="explore-link">Explore All &rsaquo;</span>
+    </div>
+    <div class="slider-wrap">
+      <button class="s-arrow l" onclick="slideL('s1')">&#8249;</button>
+      <div class="slider" id="s1"></div>
+      <button class="s-arrow r" onclick="slideR('s1')">&#8250;</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="section-title">#Top Ten Worldwide Trending</span>
+      <span class="explore-link">Explore All &rsaquo;</span>
+    </div>
+    <div class="slider-wrap">
+      <button class="s-arrow l" onclick="slideL('s2')">&#8249;</button>
+      <div class="slider" id="s2"></div>
+      <button class="s-arrow r" onclick="slideR('s2')">&#8250;</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer class="footer">
+  <div class="footer-sponsor">Sponsored by Reinblacks Creativz</div>
+  <div class="footer-since">Since 2025</div>
+  <div class="footer-contact">Contacts: <a href="mailto:officialreinblacks@gmail.com">officialreinblacks@gmail.com</a></div>
+</footer>
+
+  <!-- ═══════════════════ MOBILE NAV ═══════════════════ -->
+<nav class="mobile-nav">
+  <button class="mn-btn" onclick="toggleSearch();scrollToTop()">
+    <svg fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    Search
+  </button>
+  <button class="mn-btn active" onclick="scrollToTop()">
+    <div class="mn-logo"><span class="lr">R</span><span class="lm">M</span><span class="lf">F</span></div>
+    Home
+  </button>
+  <button class="mn-btn" onclick="openAuthModal()">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    Profile
+  </button>
+</nav>
+
+<!-- ═══════════════════ VIDEO MODAL ═══════════════════ -->
+<div class="modal-bg" id="modalBg" onclick="modalBgClick(event)">
+  <div class="video-modal" id="videoModal">
+    <button class="modal-close-btn" onclick="closeModal()">&#10005;</button>
+    <div class="vp-area" id="vpArea">
+      <div id="ytPlayerWrap"></div>
+      <!-- Play-Next Banner -->
+      <div class="play-next" id="playNext">
+        <div class="pn-label">Up Next</div>
+        <img class="pn-thumb" id="pnThumb" src="" alt="Next video">
+        <button class="pn-btn" onclick="doPlayNext()">&#9654; Play Next</button>
+        <div class="pn-count" id="pnCount">Playing in 5s</div>
+      </div>
+      <!-- Controls -->
+      <div class="controls" id="controls">
+        <div class="prog-wrap" id="progWrap" onclick="seekClick(event)">
+          <div class="prog-fill" id="progFill"></div>
+        </div>
+        <div class="ctrl-row">
+          <button class="cb" onclick="rw10()" title="Rewind 10s">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/>
+              <text x="9.5" y="14.5" font-family="Montserrat,sans-serif" font-size="5.5" font-weight="800" fill="white" stroke="none">10</text>
+            </svg>
+          </button>
+          <button class="cb" id="ppBtn" onclick="togglePP()">
+            <svg id="iPlay" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <svg id="iPause" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <button class="cb" onclick="fw10()" title="Forward 10s">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.49-3.51"/>
+              <text x="9.5" y="14.5" font-family="Montserrat,sans-serif" font-size="5.5" font-weight="800" fill="white" stroke="none">10</text>
+            </svg>
+          </button>
+          <!-- Volume -->
+          <button class="cb" id="muteBtn" onclick="toggleMute()">
+            <svg id="volIcon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          </button>
+          <input class="vol-slider" id="volSlider" type="range" min="0" max="100" value="80" oninput="setVol(this.value)">
+          <span class="time-txt" id="timeTxt">0:00 / 0:00</span>
+          <div class="ctrl-spacer"></div>
+          <button class="cb" onclick="toggleFS()" title="Fullscreen">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-info">
+      <div class="modal-vid-title" id="mTitle">Now Playing</div>
+      <div class="modal-desc" id="mDesc">Reinblacks Mimi Films Presents</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ AUTH MODAL ═══════════════════ -->
+<div class="auth-bg" id="authBg" onclick="authBgClick(event)">
+  <div class="auth-box">
+    <button class="auth-close" onclick="closeAuthModal()">&#10005;</button>
+    <div class="auth-title" id="authTitle">Sign In</div>
+    <div class="auth-field" id="nameField" style="display:none">
+      <input type="text" id="authName" placeholder="Full Name">
+    </div>
+    <div class="auth-field">
+      <input type="text" id="authUser" placeholder="Username">
+    </div>
+    <div class="auth-field">
+      <input type="email" id="authEmail" placeholder="Email address" autocomplete="email">
+      <div class="auth-err" id="emailErr">Please enter a valid email address.</div>
+    </div>
+    <div class="auth-field">
+      <input type="password" id="authPass" placeholder="Password" autocomplete="current-password">
+      <div class="auth-err" id="passErr">Password must be at least 6 characters.</div>
+    </div>
+    <button class="auth-submit" id="authSubmit" onclick="doAuth()">Sign In</button>
+    <div class="auth-toggle" id="authToggle">
+      New to Reinblacks? <span onclick="switchAuth()">Sign up now</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+<script>
+/* ─── DATA ─── */
+const SECTIONS = [
+  { slider:'s0', title:'Boredom Busters', videos:[
+    {id:'fLsiRfpwbz8', title:'Boredom Buster Vol.1'},
+    {id:'YpjmFiI_6Ms', title:'Boredom Buster Vol.2'},
+    {id:'WuhsXh9NyWg', title:'Boredom Buster Vol.3'},
+    {id:'0lMemK0xYXs', title:'Boredom Buster Vol.4'}
+  ]},
+  { slider:'s1', title:'Family TV Favorite', videos:[
+    {id:'YNnk6H8YHhI', title:'Family Favorite Ep.1'},
+    {id:'amSdIvMHDQI', title:'Family Favorite Ep.2'},
+    {id:'UqldkDVh_l8', title:'Family Favorite Ep.3'},
+    {id:'jqoaUb4QxzU', title:'Family Favorite Ep.4'}
+  ]},
+  { slider:'s2', title:'Top Ten Worldwide Trending', videos:[
+    {id:'-cOsytAvGqU', title:'Worldwide Trend #1'},
+    {id:'-45M5mPlPDI', title:'Worldwide Trend #2'},
+    {id:'6ZaV2Qw3gP0', title:'Worldwide Trend #3'},
+    {id:'kP06WdLcOa0', title:'Worldwide Trend #4'}
+  ]}
+];
+
+/* ─── STATE ─── */
+let ytPlayer = null, ytReady = false;
+let pendingVid = null;
+let curPlaylist = [], curIdx = 0;
+let progTimer = null, pnTimer = null;
+let authMode = 'signin';
+let currentUser = JSON.parse(localStorage.getItem('rmf_user') || 'null');
+let isMuted = false;
+
+/* ─── BOOT ─── */
+document.addEventListener('DOMContentLoaded', () => {
+  renderSections();
+  updateAuthUI();
+});
+
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+  
+  /* ─── SCROLL ─── */
+function scrollToTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+function scrollToSections(){ document.getElementById('sections').scrollIntoView({behavior:'smooth'}); }
+
+/* ─── RENDER CARDS ─── */
+function renderSections(){
+  SECTIONS.forEach((sec, si) => {
+    const el = document.getElementById(sec.slider);
+    el.innerHTML = '';
+    sec.videos.forEach((v, vi) => {
+      const d = document.createElement('div');
+      d.className = 'card';
+      d.innerHTML = `
+        ${si===2 ? `<div class="num-badge">#${vi+1}</div>` : ''}
+        <img class="card-thumb"
+          src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg"
+          alt="${v.title}" loading="lazy"
+          onerror="this.src='https://img.youtube.com/vi/${v.id}/mqdefault.jpg'">
+        <div class="card-overlay">
+          <div class="card-actions">
+            <button class="card-play" onclick="event.stopPropagation();openModal('${v.id}',${vi},${si})">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+          </div>
+          <div class="card-label">${v.title}</div>
+        </div>`;
+      d.addEventListener('click', () => openModal(v.id, vi, si));
+      el.appendChild(d);
+    });
+  });
+}
+
+/* ─── SLIDERS ─── */
+function slideL(id){ const s=document.getElementById(id); s.scrollBy({left:-s.clientWidth*.78,behavior:'smooth'}); }
+function slideR(id){ const s=document.getElementById(id); s.scrollBy({left:s.clientWidth*.78,behavior:'smooth'}); }
+
+/* ─── SEARCH ─── */
+let searchOpen = false;
+function toggleSearch(){
+  searchOpen = !searchOpen;
+  document.getElementById('searchExpand').classList.toggle('open', searchOpen);
+  if(searchOpen) document.getElementById('searchInput').focus();
+}
+function handleSearch(q){
+  const lq = q.toLowerCase();
+  SECTIONS.forEach((sec,si) => {
+    const cards = document.getElementById(sec.slider).querySelectorAll('.card');
+    cards.forEach((c,ci) => {
+      const t = (sec.videos[ci]?.title||'').toLowerCase();
+      c.style.opacity = (!lq || t.includes(lq) || sec.title.toLowerCase().includes(lq)) ? '1' : '0.25';
+    });
+  });
+}
+
+/* ─── NOTIFICATIONS ─── */
+function requestNotif(){
+  if(!('Notification' in window)){ showToast('Notifications not supported on this device.'); return; }
+  if(Notification.permission==='granted'){ showToast('🔔 Notifications already enabled!'); return; }
+  if(Notification.permission==='denied'){ showToast('Notifications blocked — enable them in browser settings.'); return; }
+  Notification.requestPermission().then(p => {
+    if(p==='granted'){
+      showToast('🔔 Notifications enabled!');
+      try{ new Notification('Reinblacks Mimi Films',{body:'Stay tuned for new drops! 🎬'}); }catch(e){}
+    } else {
+      showToast('Notification permission denied.');
+    }
+  });
+}
+
+/* ─── GENRE ─── */
+function genreClick(btn, g){
+  document.querySelectorAll('.gbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const labels = {action:'Action Movies',thriller:'Thriller',horror:'Horror',new:'New & Hot'};
+  showToast(`Browsing ${labels[g] || g} 🎬`);
+}
+
+/* ─── PROFILE DROPDOWN ─── */
+function toggleProfileDD(){
+  const btn = document.getElementById('profileTrigger');
+  const dd = document.getElementById('profileDD');
+  const open = dd.classList.toggle('open');
+  btn.classList.toggle('open', open);
+  if(open){
+    setTimeout(() => document.addEventListener('click', closeDDOutside, {once:true}), 20);
+  }
+}
+function closeDDOutside(e){
+  const btn = document.getElementById('profileTrigger');
+  const dd = document.getElementById('profileDD');
+  if(!btn.contains(e.target) && !dd.contains(e.target)){
+    dd.classList.remove('open');
+    btn.classList.remove('open');
+  }
+}
+function updateAuthUI(){
+  const av = document.getElementById('profileAvatar');
+  const dc = document.getElementById('ddContent');
+  if(currentUser){
+    const init = (currentUser.name||currentUser.email||'U')[0].toUpperCase();
+    av.innerHTML = `<span style="font-family:'Bebas Neue',sans-serif;font-size:18px">${init}</span>`;
+    dc.innerHTML = `
+      <div class="pd-user">
+        <div class="pname">${currentUser.name||currentUser.username||'Member'}</div>
+        <div class="pemail">${currentUser.email}</div>
+      </div>
+      <a href="#">My List</a>
+      <a href="#">Account Settings</a>
+      <hr>
+      <button onclick="doSignOut()">Sign Out</button>`;
+  } else {
+    av.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>`;
+    dc.innerHTML = `
+      <button onclick="openAuthModal('signin')">Sign In</button>
+      <button onclick="openAuthModal('signup')">Sign Up</button>`;
+  }
+}
+
+/* ─── AUTH MODAL ─── */
+function openAuthModal(mode){
+  if(mode) authMode = mode;
+  document.getElementById('authBg').classList.add('open');
+  refreshAuthUI();
+  document.getElementById('profileDD').classList.remove('open');
+  document.getElementById('profileTrigger').classList.remove('open');
+}
+function closeAuthModal(){ document.getElementById('authBg').classList.remove('open'); }
+function authBgClick(e){ if(e.target===document.getElementById('authBg')) closeAuthModal(); }
+function refreshAuthUI(){
+  const su = authMode==='signup';
+  document.getElementById('authTitle').textContent = su ? 'Create Account' : 'Sign In';
+  document.getElementById('nameField').style.display = su ? 'block' : 'none';
+  document.getElementById('authSubmit').textContent = su ? 'Create Account' : 'Sign In';
+  document.getElementById('authToggle').innerHTML = su
+    ? `Already have an account? <span onclick="switchAuth()">Sign in</span>`
+    : `New to Reinblacks? <span onclick="switchAuth()">Sign up now</span>`;
+  clearAuthErr();
+}
+function switchAuth(){ authMode = authMode==='signin' ? 'signup' : 'signin'; refreshAuthUI(); }
+function clearAuthErr(){
+  document.getElementById('emailErr').style.display='none';
+  document.getElementById('passErr').style.display='none';
+  }
+function doAuth(){
+  clearAuthErr();
+  const name = document.getElementById('authName').value.trim();
+  const username = document.getElementById('authUser').value.trim();
+  const email = document.getElementById('authEmail').value.trim();
+  const pass = document.getElementById('authPass').value;
+  let ok = true;
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    document.getElementById('emailErr').style.display='block'; ok=false;
+  }
+  if(!pass || pass.length < 6){
+    document.getElementById('passErr').style.display='block'; ok=false;
+  }
+  if(!ok) return;
+  currentUser = { name: name||username||email.split('@')[0], username, email };
+  localStorage.setItem('rmf_user', JSON.stringify(currentUser));
+  updateAuthUI();
+  closeAuthModal();
+  showToast(`Welcome, ${currentUser.name}! 🎬`);
+}
+function doSignOut(){
+  currentUser = null;
+  localStorage.removeItem('rmf_user');
+  updateAuthUI();
+  document.getElementById('profileDD').classList.remove('open');
+  document.getElementById('profileTrigger').classList.remove('open');
+  showToast('Signed out. See you soon!');
+}
+
+/* ─── TOAST ─── */
+let toastTm;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTm);
+  toastTm = setTimeout(()=>t.classList.remove('show'), 3400);
+}
+
+/* ═══ YOUTUBE IFRAME API ═══ */
+(function(){
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(s);
+})();
+
+window.onYouTubeIframeAPIReady = function(){
+  ytReady = true;
+  ytPlayer = new YT.Player('ytPlayerWrap', {
+    height:'100%', width:'100%',
+    videoId:'',
+    playerVars:{
+      autoplay:1, controls:0, modestbranding:1,
+      rel:0, showinfo:0, iv_load_policy:3, fs:0
+    },
+    events:{
+      onReady(e){
+        e.target.setVolume(80);
+        if(pendingVid){ e.target.loadVideoById(pendingVid); pendingVid=null; }
+      },
+      onStateChange(e){
+        if(e.data===YT.PlayerState.PLAYING){
+          document.getElementById('iPlay').style.display='none';
+          document.getElementById('iPause').style.display='block';
+          document.getElementById('vpArea').classList.remove('paused');
+          startProg();
+        } else if(e.data===YT.PlayerState.PAUSED){
+          document.getElementById('iPlay').style.display='block';
+          document.getElementById('iPause').style.display='none';
+          document.getElementById('vpArea').classList.add('paused');
+          stopProg();
+        } else if(e.data===YT.PlayerState.ENDED){
+          stopProg();
+          doPlayNext();
+        }
+      }
+    }
+  });
+};
+
+/* ─── MODAL ─── */
+function openModal(vidId, idx, secIdx){
+  if(secIdx !== null && secIdx !== undefined){
+    curPlaylist = SECTIONS[secIdx].videos;
+    curIdx = idx;
+  } else {
+    curPlaylist = [{id:vidId,title:'Now Playing'}];
+    curIdx = 0;
+  }
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  loadVid(vidId);
+  const v = curPlaylist[curIdx];
+  document.getElementById('mTitle').textContent = v ? v.title : 'Now Playing';
+  document.getElementById('mDesc').textContent = 'Reinblacks Mimi Films Presents';
+  hidePN();
+}
+function closeModal(){
+  document.getElementById('modalBg').classList.remove('open');
+  document.body.style.overflow = '';
+  if(ytPlayer?.stopVideo) ytPlayer.stopVideo();
+  stopProg(); hidePN();
+}
+function modalBgClick(e){ if(e.target===document.getElementById('modalBg')) closeModal(); }
+
+function loadVid(id){
+  if(ytReady && ytPlayer?.loadVideoById){
+    ytPlayer.loadVideoById(id);
+  } else {
+    pendingVid = id;
+  }
+}
+  
+  /* ─── PLAYER CONTROLS ─── */
+function togglePP(){
+  if(!ytPlayer) return;
+  ytPlayer.getPlayerState()===YT.PlayerState.PLAYING ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
+}
+function rw10(){ if(!ytPlayer) return; ytPlayer.seekTo(Math.max(0,ytPlayer.getCurrentTime()-10),true); }
+function fw10(){ if(!ytPlayer) return; ytPlayer.seekTo(Math.min(ytPlayer.getDuration(),ytPlayer.getCurrentTime()+10),true); }
+function toggleMute(){
+  if(!ytPlayer) return;
+  isMuted = !isMuted;
+  isMuted ? ytPlayer.mute() : ytPlayer.unMute();
+}
+function setVol(v){
+  if(!ytPlayer) return;
+  ytPlayer.setVolume(parseInt(v));
+  if(parseInt(v)>0 && isMuted){ ytPlayer.unMute(); isMuted=false; }
+}
+function toggleFS(){
+  const m = document.getElementById('videoModal');
+  document.fullscreenElement ? document.exitFullscreen() : m.requestFullscreen().catch(()=>{});
+}
+function seekClick(e){
+  if(!ytPlayer) return;
+  const r = document.getElementById('progWrap').getBoundingClientRect();
+  ytPlayer.seekTo(((e.clientX-r.left)/r.width)*ytPlayer.getDuration(),true);
+}
+
+/* ─── PROGRESS ─── */
+function startProg(){ stopProg(); progTimer=setInterval(tickProg,500); }
+function stopProg(){ if(progTimer){clearInterval(progTimer);progTimer=null;} }
+function tickProg(){
+  if(!ytPlayer?.getCurrentTime) return;
+  const cur = ytPlayer.getCurrentTime();
+  const dur = ytPlayer.getDuration();
+  if(!dur) return;
+  document.getElementById('progFill').style.width = (cur/dur*100)+'%';
+  document.getElementById('timeTxt').textContent = `${fmt(cur)} / ${fmt(dur)}`;
+  const rem = dur - cur;
+  if(rem<=10 && rem>0 && curIdx < curPlaylist.length-1){
+    showPN(rem);
+  } else if(rem>10){
+    hidePN();
+  }
+}
+function fmt(s){ const m=Math.floor(s/60); const ss=Math.floor(s%60); return `${m}:${ss.toString().padStart(2,'0')}`; }
+
+/* ─── PLAY NEXT ─── */
+function showPN(rem){
+  const pn = document.getElementById('playNext');
+  document.getElementById('pnCount').textContent = `Playing in ${Math.ceil(rem)}s`;
+  if(pn.classList.contains('show')) return; // already showing, just update count
+  pn.classList.add('show');
+  const nv = curPlaylist[curIdx+1];
+  if(nv) document.getElementById('pnThumb').src = `https://img.youtube.com/vi/${nv.id}/hqdefault.jpg`;
+  if(pnTimer) clearTimeout(pnTimer);
+  pnTimer = setTimeout(doPlayNext, rem*1000);
+}
+function hidePN(){
+  document.getElementById('playNext').classList.remove('show');
+  if(pnTimer){clearTimeout(pnTimer);pnTimer=null;}
+}
+function doPlayNext(){
+  hidePN();
+  if(curIdx >= curPlaylist.length-1) return;
+  curIdx++;
+  const v = curPlaylist[curIdx];
+  loadVid(v.id);
+  document.getElementById('mTitle').textContent = v.title;
+}
+</script>
+</body>
+</html>
